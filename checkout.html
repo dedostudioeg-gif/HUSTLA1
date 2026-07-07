@@ -1,0 +1,140 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HUSTLA® | Checkout</title>
+
+<link rel="icon" href="images/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+HUSTLA®
+</div>
+
+<nav>
+
+<a href="index.html">HOME</a>
+<a href="index.html#shop">SHOP</a>
+<a href="index.html#about">ABOUT</a>
+<a href="index.html#contact">CONTACT</a>
+
+</nav>
+
+<div class="icons">
+
+<a href="cart.html">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+</div>
+
+</header>
+
+<section class="checkout">
+
+<h1>CHECKOUT</h1>
+
+<form action="https://api.web3forms.com/submit" method="POST"><form id="checkoutForm">
+
+    <input type="hidden" name="access_key" value="22d86e32-9c07-48d0-97d2-86f599ec7287">
+
+    <div class="input-box">
+<input type="text" id="name" name="name" placeholder="Full Name" required>
+</div>
+
+<div class="input-box">
+<input type="email" id="email" name="email" placeholder="Email Address" required></div>
+
+<div class="input-box">
+<input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+</div>
+
+<div class="input-box">
+<input type="text" id="address" name="address" placeholder="Address" required>
+</div>
+
+<div class="input-box">
+    <input type="text" id="city" name="city" placeholder="City" required>
+</div>
+
+<div class="input-box">
+    <input type="text" id="country" name="country" placeholder="Country" required>
+</div>
+
+<input type="hidden" name="subject" value="New Order - HUSTLA">
+
+<input type="hidden" name="from_name" value="HUSTLA Website">
+
+<button class="checkout-btn" type="submit">
+  <input type="hidden" id="product" name="product">
+
+<input type="hidden" id="size" name="size">
+
+<input type="hidden" id="price" name="price">
+
+<input type="hidden" id="quantity" name="quantity">
+    PLACE ORDER
+</button>
+
+</button>
+
+</form>
+
+</section>
+
+<footer>
+
+© 2026 HUSTLA® — ALL RIGHTS RESERVED
+
+</footer>
+
+<script src="js/main.js"></script>
+
+<script>
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+alert("Order Submitted Successfully ✔");
+
+window.location.href="index.html";
+
+});
+
+</script>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cart"));
+
+if(cart){
+
+document.getElementById("product").value = cart.name;
+document.getElementById("size").value = cart.size;
+document.getElementById("price").value = cart.price + " EGP";
+document.getElementById("quantity").value = cart.qty;
+
+}
+</script>
+</body>
+
+</html>
